@@ -1,0 +1,101 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Welcome back, {{ admin.name }}! Here's your portfolio overview.{% endblock %}
+
+{% block topbar_actions %}
+<a href="/" target="_blank"
+   class="bg-blue-800 hover:bg-blue-900 text-white text-sm font-semibold px-4 py-2 rounded-xl flex items-center gap-2 transition-all">
+  🌐 View Live Portfolio
+</a>
+{% endblock %}
+
+{% block content %}
+<!-- Stat Cards -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+  {% for icon, label, val, color, bg in [
+    ('🎓', 'Total Trainings',   stats.trainings, '#1e3a8a', '#eff6ff'),
+    ('🏢', 'Corporate',         stats.corporate, '#f97316', '#fff7ed'),
+    ('🏛️', 'College',           stats.college,   '#7c3aed', '#f5f3ff'),
+    ('⚡', 'Skills',            stats.skills,    '#059669', '#f0fdf4'),
+    ('💻', 'Technologies',      stats.techs,     '#0891b2', '#ecfeff'),
+    ('👥', 'Students Trained',  stats.students,  '#dc2626', '#fef2f2'),
+  ] %}
+  <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+    <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl mb-3"
+         style="background:{{ bg }}">{{ icon }}</div>
+    <div class="text-2xl font-black" style="color:{{ color }}">{{ val }}</div>
+    <div class="text-slate-500 text-xs mt-0.5 font-medium">{{ label }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Quick Actions -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+  <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+      <h2 class="font-bold text-slate-800">Recent Training Programs</h2>
+      <a href="/admin/trainings" class="text-orange-500 hover:text-orange-600 text-sm font-medium">View all →</a>
+    </div>
+    <div class="divide-y divide-slate-100">
+      {% for t in recent %}
+      <div class="px-6 py-4 flex items-center gap-4 hover:bg-slate-50 transition-colors">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0
+          {% if t.type == 'corporate' %}bg-orange-100{% else %}bg-blue-100{% endif %}">
+          {% if t.type == 'corporate' %}🏢{% else %}🏛️{% endif %}
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="font-semibold text-slate-800 text-sm truncate">{{ t.program_name }}</div>
+          <div class="text-slate-500 text-xs truncate">{{ t.institution_name }}</div>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          {% if t.feedback_rating %}
+          <span class="text-xs bg-yellow-50 text-yellow-700 font-medium px-2 py-1 rounded-lg">⭐ {{ "%.1f"|format(t.feedback_rating) }}</span>
+          {% endif %}
+          <span class="text-xs font-bold px-2 py-1 rounded-lg
+            {% if t.type == 'corporate' %}bg-orange-50 text-orange-600{% else %}bg-blue-50 text-blue-600{% endif %}">
+            {{ t.type | capitalize }}
+          </span>
+          <a href="/admin/training/{{ t.id }}" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-600 px-3 py-1 rounded-lg transition-colors">Edit</a>
+        </div>
+      </div>
+      {% else %}
+      <div class="px-6 py-12 text-center text-slate-400">
+        <div class="text-4xl mb-2">📋</div>
+        <p class="text-sm">No training programs yet</p>
+        <a href="/admin/training/new" class="mt-3 inline-block text-orange-500 text-sm font-medium hover:underline">Add your first →</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Quick actions panel -->
+  <div class="space-y-4">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+      <h2 class="font-bold text-slate-800 mb-4">Quick Actions</h2>
+      <div class="space-y-2">
+        {% for icon, label, url, color in [
+          ('➕', 'Add Training Program', '/admin/training/new',    'bg-orange-50 hover:bg-orange-100 text-orange-700'),
+          ('✏️', 'Edit About Me',        '/admin/about',           'bg-blue-50 hover:bg-blue-100 text-blue-700'),
+          ('⚡', 'Manage Skills',        '/admin/skills',          'bg-green-50 hover:bg-green-100 text-green-700'),
+          ('💻', 'Manage Technologies',  '/admin/technologies',    'bg-purple-50 hover:bg-purple-100 text-purple-700'),
+          ('💼', 'Manage Experience',    '/admin/experience',      'bg-cyan-50 hover:bg-cyan-100 text-cyan-700'),
+        ] %}
+        <a href="{{ url }}"
+           class="flex items-center gap-3 {{ color }} px-4 py-3 rounded-xl text-sm font-medium transition-colors">
+          <span>{{ icon }}</span> {{ label }}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="bg-gradient-to-br from-blue-800 to-blue-900 rounded-2xl p-6 text-white">
+      <div class="text-2xl mb-2">💡</div>
+      <h3 class="font-bold mb-1">Pro Tip</h3>
+      <p class="text-blue-200 text-sm leading-relaxed">
+        Upload a professional photo and your CV in <a href="/admin/about" class="underline">About Me</a> so visitors can download your resume.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

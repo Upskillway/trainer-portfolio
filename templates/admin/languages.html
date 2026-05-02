@@ -1,0 +1,94 @@
+{% extends "admin/base.html" %}
+{% block title %}Languages{% endblock %}
+{% block page_title %}Languages{% endblock %}
+{% block page_subtitle %}Manage the languages shown on your portfolio{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+  <!-- Languages List -->
+  <div class="lg:col-span-2">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100">
+        <h3 class="font-bold text-slate-800">Languages ({{ langs|length }})</h3>
+      </div>
+      {% if langs %}
+      <div class="divide-y divide-slate-100">
+        {% for lang in langs %}
+        <div class="px-6 py-4 flex items-center gap-4 hover:bg-slate-50 transition-colors">
+          <div class="text-3xl">{{ lang.flag_emoji or '🌐' }}</div>
+          <div class="flex-1">
+            <div class="font-semibold text-slate-800">{{ lang.name }}</div>
+            <div class="text-sm text-slate-500">{{ lang.proficiency }}</div>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full
+            {% if lang.proficiency == 'Native' %}bg-green-100 text-green-700
+            {% elif lang.proficiency == 'Fluent' %}bg-blue-100 text-blue-700
+            {% else %}bg-yellow-100 text-yellow-700{% endif %}">
+            {{ lang.proficiency }}
+          </span>
+          <form method="POST" onsubmit="return confirm('Delete this language?')">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="id" value="{{ lang.id }}">
+            <button type="submit"
+              class="bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors">
+              🗑️
+            </button>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="p-12 text-center text-slate-400">
+        <div class="text-5xl mb-3">🌍</div>
+        <p class="font-medium">No languages added yet</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Add Language Form -->
+  <div>
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+      <h3 class="font-bold text-slate-800 mb-5">➕ Add Language</h3>
+      <form method="POST" class="space-y-4">
+        <input type="hidden" name="action" value="add">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Language Name *</label>
+          <input type="text" name="name" required placeholder="e.g. Kannada"
+            class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Proficiency Level</label>
+          <select name="proficiency"
+            class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="Native">Native</option>
+            <option value="Fluent">Fluent</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Basic">Basic</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Flag Emoji</label>
+          <input type="text" name="flag_emoji" placeholder="🇮🇳" maxlength="4"
+            class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <p class="text-xs text-slate-400 mt-1">Paste a flag emoji</p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3">
+          <p class="text-xs font-semibold text-slate-500 mb-2">Common Flags (click to copy)</p>
+          <div class="flex flex-wrap gap-2 text-xl">
+            {% for f in ['🇮🇳','🇬🇧','🇺🇸','🇩🇪','🇫🇷','🇯🇵','🇨🇳','🇦🇪','🇸🇬','🇦🇺'] %}
+            <button type="button" onclick="navigator.clipboard.writeText('{{ f }}')"
+              class="hover:scale-125 transition-transform" title="Copy">{{ f }}</button>
+            {% endfor %}
+          </div>
+        </div>
+        <button type="submit"
+          class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl transition-all">
+          ➕ Add Language
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

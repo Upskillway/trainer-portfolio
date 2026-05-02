@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dinesh Chilka | Trainer{% endblock %}</title>
+  <meta name="description" content="Corporate & College Trainer specializing in Data Analytics, Power BI, Tableau, Python, AI-ML and Gen AI.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT:'#1e3a8a', light:'#2563eb', dark:'#1e3a8a' },
+            accent:  { DEFAULT:'#f97316', light:'#fb923c' },
+          },
+          fontFamily: { sans: ['Inter','system-ui','sans-serif'] }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- AOS animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #1e3a8a, #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Hero gradient */
+    .hero-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e40af 100%);
+    }
+
+    /* Card hover lift */
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    /* Skill bar animation */
+    .skill-bar-fill {
+      width: 0;
+      transition: width 1.5s ease-in-out;
+    }
+
+    /* Nav scroll effect */
+    .nav-scrolled {
+      background: rgba(15,23,42,0.97) !important;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Section divider wave */
+    .wave-divider svg { display: block; }
+
+    /* Tab active state */
+    .tab-btn.active {
+      background: #1e3a8a;
+      color: white;
+    }
+
+    /* Training card badge */
+    .rating-badge {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+    }
+
+    /* Floating label */
+    .float-label { position: relative; }
+
+    /* Photo gallery */
+    .gallery-img {
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+
+    /* Typing cursor */
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 1s infinite;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* Scroll to top btn */
+    #scrollTop {
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 3px; }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<!-- Navbar -->
+<nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="#hero" class="text-white font-bold text-xl tracking-tight">
+        DC<span class="text-orange-400">.</span>
+      </a>
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-white/90">
+        <a href="#about"      class="hover:text-orange-400 transition-colors">About</a>
+        <a href="#trainings"  class="hover:text-orange-400 transition-colors">Trainings</a>
+        <a href="#technologies" class="hover:text-orange-400 transition-colors">Technologies</a>
+        <a href="#skills"     class="hover:text-orange-400 transition-colors">Skills</a>
+        <a href="#experience" class="hover:text-orange-400 transition-colors">Experience</a>
+        <a href="#contact"    class="hover:text-orange-400 transition-colors">Contact</a>
+        <a href="/download-cv"
+           class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors">
+          Download CV
+        </a>
+      </div>
+      <!-- Mobile menu button -->
+      <button id="menuBtn" class="md:hidden text-white focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-slate-900/95 rounded-xl mt-2 p-4 space-y-2">
+      <a href="#about"      class="block text-white hover:text-orange-400 py-2 px-3 rounded">About</a>
+      <a href="#trainings"  class="block text-white hover:text-orange-400 py-2 px-3 rounded">Trainings</a>
+      <a href="#technologies" class="block text-white hover:text-orange-400 py-2 px-3 rounded">Technologies</a>
+      <a href="#skills"     class="block text-white hover:text-orange-400 py-2 px-3 rounded">Skills</a>
+      <a href="#experience" class="block text-white hover:text-orange-400 py-2 px-3 rounded">Experience</a>
+      <a href="#contact"    class="block text-white hover:text-orange-400 py-2 px-3 rounded">Contact</a>
+      <a href="/download-cv" class="block bg-orange-500 text-white py-2 px-3 rounded text-center font-semibold">
+        Download CV
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="fixed top-20 right-4 z-50 space-y-2 max-w-sm">
+      {% for cat, msg in messages %}
+        <div class="flash-msg flex items-start gap-3 p-4 rounded-xl shadow-lg border
+          {% if cat == 'success' %}bg-green-50 border-green-200 text-green-800
+          {% elif cat == 'error' %}bg-red-50 border-red-200 text-red-800
+          {% else %}bg-blue-50 border-blue-200 text-blue-800{% endif %}">
+          <span class="text-sm font-medium">{{ msg }}</span>
+          <button onclick="this.parentElement.remove()" class="ml-auto text-lg leading-none opacity-50 hover:opacity-100">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+<!-- Footer -->
+<footer class="bg-slate-900 text-white py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="text-2xl font-bold mb-3">DC<span class="text-orange-400">.</span></div>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Corporate & College Trainer specializing in Data Analytics, BI Tools, and AI technologies.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-3 text-orange-400">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li><a href="#about"        class="hover:text-white transition-colors">About Me</a></li>
+          <li><a href="#trainings"    class="hover:text-white transition-colors">Training Programs</a></li>
+          <li><a href="#skills"       class="hover:text-white transition-colors">Skills</a></li>
+          <li><a href="/download-cv"  class="hover:text-white transition-colors">Download CV</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-3 text-orange-400">Contact</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          {% if about and about.email %}
+          <li>📧 {{ about.email }}</li>
+          {% endif %}
+          {% if about and about.phone %}
+          <li>📱 {{ about.phone }}</li>
+          {% endif %}
+          {% if about and about.linkedin_url %}
+          <li>
+            <a href="{{ about.linkedin_url }}" target="_blank" class="hover:text-white transition-colors">
+              🔗 LinkedIn Profile
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-slate-500 text-sm">© 2025 Dinesh Chilka. All rights reserved.</p>
+      <a href="/admin/login" class="text-slate-600 hover:text-slate-400 text-xs transition-colors">Admin Panel</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp floating button -->
+{% if about and about.phone %}
+<a href="https://wa.me/{{ about.phone | replace('+','') | replace('-','') | replace(' ','') }}?text=Hi%20Dinesh%2C%20I%20am%20interested%20in%20your%20training%20programs%21"
+   target="_blank"
+   title="Chat on WhatsApp"
+   class="fixed bottom-20 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-110"
+   style="box-shadow: 0 8px 25px rgba(37,211,102,0.4);">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+{% endif %}
+
+<!-- Scroll to top button -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+  class="fixed bottom-6 right-6 bg-blue-800 hover:bg-orange-500 text-white w-11 h-11 rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all z-40">
+  ↑
+</button>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 700, once: true, offset: 80 });
+
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('nav-scrolled');
+    } else {
+      navbar.classList.remove('nav-scrolled');
+      if (!navbar.closest('[data-solid]')) {
+        navbar.style.background = '';
+      }
+    }
+    // Scroll to top
+    const btn = document.getElementById('scrollTop');
+    if (window.scrollY > 400) {
+      btn.style.opacity = '1';
+      btn.style.pointerEvents = 'auto';
+    } else {
+      btn.style.opacity = '0';
+      btn.style.pointerEvents = 'none';
+    }
+  });
+
+  // Mobile menu
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('hidden');
+  });
+
+  // Auto-dismiss flash messages
+  setTimeout(() => {
+    document.querySelectorAll('.flash-msg').forEach(el => el.remove());
+  }, 4000);
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,32 @@
+# Database (contains personal data — don't commit)
+portfolio.db
+
+# Uploaded files (too large for git)
+static/uploads/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/

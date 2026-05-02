@@ -1,0 +1,233 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit' if training else 'Add' }} Training{% endblock %}
+{% block page_title %}{{ 'Edit Training Program' if training else 'Add New Training Program' }}{% endblock %}
+{% block page_subtitle %}{{ training.institution_name if training else 'Fill in the details below' }}{% endblock %}
+
+{% block topbar_actions %}
+<a href="/admin/trainings" class="text-slate-500 hover:text-slate-800 text-sm flex items-center gap-1">← Back to Trainings</a>
+{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+  <!-- Main Form -->
+  <div class="lg:col-span-2 space-y-6">
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+
+      <!-- Core Details -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <h3 class="font-bold text-slate-800 mb-5">📋 Program Details</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Training Type *</label>
+            <select name="type" required
+              class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="college"   {% if training and training.type=='college'   %}selected{% endif %}>🏛️ College / Institute</option>
+              <option value="corporate" {% if training and training.type=='corporate' %}selected{% endif %}>🏢 Corporate</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Institution Name *</label>
+            <input type="text" name="institution_name" required
+              value="{{ training.institution_name if training else '' }}"
+              class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="e.g. BMS Institute of Technology">
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Program / Course Name *</label>
+            <input type="text" name="program_name" required
+              value="{{ training.program_name if training else '' }}"
+              class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="e.g. Data Analyst Certificate Course">
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Description</label>
+            <textarea name="description" rows="4"
+              class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"
+              placeholder="Describe what was covered in this training...">{{ training.description if training else '' }}</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule & Location -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <h3 class="font-bold text-slate-800 mb-5">📅 Schedule & Location</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Duration</label>
+            <input type="text" name="duration" value="{{ training.duration if training else '' }}"
+              class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="e.g. 15 Days">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Start Date</label>
+            <input type="text" name="date_from" value="{{ training.date_from if training else '' }}"
+              class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="2025-07-01">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">End Date</label>
+            <input type="text" name="date_to" value="{{ training.date_to if training else '' }}"
+              class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="2025-07-15">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Participants</label>
+            <input type="number" name="participants_count" min="0"
+              value="{{ training.participants_count if training else '' }}"
+              class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="45">
+          </div>
+          <div class="col-span-2 md:col-span-3">
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Location</label>
+            <input type="text" name="location" value="{{ training.location if training else '' }}"
+              class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="e.g. Bangalore, Karnataka">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Feedback Rating</label>
+            <input type="number" name="feedback_rating" min="0" max="5" step="0.1"
+              value="{{ training.feedback_rating if training else '' }}"
+              class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="4.5">
+          </div>
+        </div>
+        <div class="mt-4">
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" name="is_featured" value="1"
+              {% if training and training.is_featured %}checked{% endif %}
+              class="w-4 h-4 rounded accent-orange-500">
+            <span class="text-sm font-medium text-slate-700">✨ Mark as Featured (highlighted on portfolio)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Images -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <h3 class="font-bold text-slate-800 mb-5">🖼️ Thumbnail & Logo</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Thumbnail Image</label>
+            {% if training and training.thumbnail_url %}
+            <img src="{{ training.thumbnail_url }}" class="h-24 rounded-xl object-cover mb-2 border border-slate-100">
+            {% endif %}
+            <input type="file" name="thumbnail" accept="image/*"
+              class="w-full text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Institution Logo</label>
+            {% if training and training.logo_url %}
+            <img src="{{ training.logo_url }}" class="h-12 rounded object-contain mb-2">
+            {% endif %}
+            <input type="file" name="logo" accept="image/*"
+              class="w-full text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button type="submit"
+          class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-3 rounded-xl transition-all shadow hover:shadow-orange-500/30">
+          💾 {{ 'Save Changes' if training else 'Add Training' }}
+        </button>
+        <a href="/admin/trainings" class="text-slate-500 hover:text-slate-700 text-sm">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Right panel: Media & Feedback (only when editing) -->
+  {% if training %}
+  <div class="space-y-6">
+
+    <!-- Photos -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+      <h3 class="font-bold text-slate-800 mb-4">📸 Photos</h3>
+      {% if media %}
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        {% for m in media if m.media_type == 'photo' %}
+        <div class="relative group">
+          <img src="{{ m.url }}" class="w-full h-24 object-cover rounded-xl">
+          <form method="POST" action="/admin/training/media/{{ m.id }}/delete" class="absolute top-1 right-1 hidden group-hover:block">
+            <button type="submit" class="bg-red-500 text-white text-xs w-6 h-6 rounded-full flex items-center justify-center shadow hover:bg-red-600">✕</button>
+          </form>
+          {% if m.caption %}<p class="text-xs text-slate-500 mt-1 truncate">{{ m.caption }}</p>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <form method="POST" action="/admin/training/{{ training.id }}/media/add" enctype="multipart/form-data" class="space-y-2">
+        <input type="hidden" name="media_type" value="photo">
+        <input type="file" name="file" accept="image/*" required
+          class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700">
+        <input type="text" name="caption" placeholder="Caption (optional)"
+          class="w-full border border-slate-200 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-2 rounded-lg transition-colors">
+          Upload Photo
+        </button>
+      </form>
+    </div>
+
+    <!-- Videos -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+      <h3 class="font-bold text-slate-800 mb-4">🎥 Videos</h3>
+      {% for m in media if m.media_type == 'video' %}
+      <div class="mb-3 relative group">
+        <video src="{{ m.url }}" controls class="w-full rounded-xl" preload="metadata"></video>
+        <form method="POST" action="/admin/training/media/{{ m.id }}/delete" class="mt-1">
+          <button type="submit" class="text-xs text-red-500 hover:text-red-700">🗑 Remove</button>
+        </form>
+      </div>
+      {% endfor %}
+      <form method="POST" action="/admin/training/{{ training.id }}/media/add" enctype="multipart/form-data" class="space-y-2">
+        <input type="hidden" name="media_type" value="video">
+        <input type="file" name="file" accept="video/*" required
+          class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-50 file:text-purple-700">
+        <input type="text" name="caption" placeholder="Caption (optional)"
+          class="w-full border border-slate-200 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold py-2 rounded-lg transition-colors">
+          Upload Video
+        </button>
+      </form>
+    </div>
+
+    <!-- Feedback -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+      <h3 class="font-bold text-slate-800 mb-4">💬 Feedback</h3>
+      {% for fb in feedback %}
+      <div class="bg-slate-50 rounded-xl p-3 mb-2 group relative">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-xs font-semibold text-slate-700">{{ fb.participant_name }}</span>
+          <span class="text-xs text-yellow-600">{{ '⭐' * fb.rating }}</span>
+        </div>
+        <p class="text-xs text-slate-600 italic">"{{ fb.feedback_text }}"</p>
+        <form method="POST" action="/admin/training/feedback/{{ fb.id }}/delete" class="mt-1">
+          <button type="submit" class="text-xs text-red-400 hover:text-red-600">🗑 Remove</button>
+        </form>
+      </div>
+      {% endfor %}
+      <form method="POST" action="/admin/training/{{ training.id }}/feedback/add" class="space-y-2 mt-3">
+        <input type="text" name="participant_name" placeholder="Participant name"
+          class="w-full border border-slate-200 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <textarea name="feedback_text" rows="3" placeholder="Feedback text..." required
+          class="w-full border border-slate-200 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"></textarea>
+        <select name="rating" class="w-full border border-slate-200 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+          <option value="4">⭐⭐⭐⭐ (4/5)</option>
+          <option value="3">⭐⭐⭐ (3/5)</option>
+        </select>
+        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white text-xs font-semibold py-2 rounded-lg transition-colors">
+          Add Feedback
+        </button>
+      </form>
+    </div>
+
+  </div>
+  {% else %}
+  <div class="bg-blue-50 border border-blue-100 rounded-2xl p-6 text-center text-blue-700">
+    <div class="text-4xl mb-3">💡</div>
+    <p class="text-sm font-medium">Save the training first, then you can upload photos, videos and feedback.</p>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

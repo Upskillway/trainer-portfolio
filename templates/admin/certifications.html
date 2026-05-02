@@ -1,0 +1,170 @@
+{% extends "admin/base.html" %}
+{% block title %}Certifications{% endblock %}
+{% block page_title %}Certifications{% endblock %}
+{% block page_subtitle %}Manage your certifications and achievements{% endblock %}
+
+{% block topbar_actions %}
+<button onclick="document.getElementById('addModal').classList.remove('hidden')"
+  class="bg-blue-800 hover:bg-blue-900 text-white font-semibold px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+  + Add Certification
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-4">
+  {% if certs %}
+    {% for cert in certs %}
+    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4">
+      {% if cert.badge_url %}
+      <img src="{{ cert.badge_url }}" alt="{{ cert.title }}" class="w-14 h-14 object-contain rounded-xl border border-slate-100 flex-shrink-0">
+      {% else %}
+      <div class="w-14 h-14 bg-gradient-to-br from-blue-800 to-orange-500 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🏅</div>
+      {% endif %}
+      <div class="flex-1 min-w-0">
+        <h3 class="font-bold text-slate-900">{{ cert.title }}</h3>
+        <p class="text-blue-700 text-sm font-medium">{{ cert.issuer }}</p>
+        {% if cert.issue_date %}
+        <p class="text-slate-400 text-xs mt-0.5">{{ cert.issue_date }}</p>
+        {% endif %}
+        {% if cert.credential_url %}
+        <a href="{{ cert.credential_url }}" target="_blank" class="text-xs text-blue-500 hover:underline">🔗 {{ cert.credential_url[:50] }}...</a>
+        {% endif %}
+      </div>
+      <div class="flex gap-2 flex-shrink-0">
+        <button onclick="openEdit({{ cert.id }}, {{ cert.title|tojson }}, {{ cert.issuer|tojson }}, {{ (cert.issue_date or '')|tojson }}, {{ (cert.credential_url or '')|tojson }}, {{ (cert.badge_url or '')|tojson }}, {{ cert.sort_order }})"
+          class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-medium">Edit</button>
+        <form method="POST" onsubmit="return confirm('Delete this certification?')">
+          <input type="hidden" name="action" value="delete">
+          <input type="hidden" name="id" value="{{ cert.id }}">
+          <button type="submit" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-lg text-sm font-medium">Delete</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+  <div class="bg-white rounded-2xl p-12 text-center border border-slate-100">
+    <div class="text-5xl mb-4">🏅</div>
+    <h3 class="font-bold text-slate-700 mb-2">No Certifications Yet</h3>
+    <p class="text-slate-400 text-sm mb-6">Add your certifications and achievements to showcase on your portfolio.</p>
+    <button onclick="document.getElementById('addModal').classList.remove('hidden')"
+      class="bg-blue-800 text-white font-semibold px-6 py-3 rounded-xl text-sm">+ Add First Certification</button>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Add Modal -->
+<div id="addModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl">
+    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+      <h2 class="font-bold text-slate-900">Add Certification</h2>
+      <button onclick="document.getElementById('addModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+    </div>
+    <form method="POST" class="p-6 space-y-4">
+      <input type="hidden" name="action" value="add">
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Certification Title *</label>
+        <input type="text" name="title" required placeholder="e.g. Microsoft Certified Data Analyst"
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Issuing Organisation *</label>
+        <input type="text" name="issuer" required placeholder="e.g. Microsoft, Google, Coursera"
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Issue Date</label>
+          <input type="text" name="issue_date" placeholder="e.g. Jan 2024"
+            class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Sort Order</label>
+          <input type="number" name="sort_order" value="0"
+            class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Credential URL</label>
+        <input type="url" name="credential_url" placeholder="https://..."
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Badge Image URL</label>
+        <input type="url" name="badge_url" placeholder="https://... (optional)"
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="submit" class="flex-1 bg-blue-800 hover:bg-blue-900 text-white font-bold py-3 rounded-xl">Add Certification</button>
+        <button type="button" onclick="document.getElementById('addModal').classList.add('hidden')"
+          class="px-6 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 rounded-xl">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div id="editModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl">
+    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+      <h2 class="font-bold text-slate-900">Edit Certification</h2>
+      <button onclick="document.getElementById('editModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+    </div>
+    <form method="POST" class="p-6 space-y-4">
+      <input type="hidden" name="action" value="edit">
+      <input type="hidden" name="id" id="editId">
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Certification Title *</label>
+        <input type="text" name="title" id="editTitle" required
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Issuing Organisation *</label>
+        <input type="text" name="issuer" id="editIssuer" required
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Issue Date</label>
+          <input type="text" name="issue_date" id="editDate"
+            class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Sort Order</label>
+          <input type="number" name="sort_order" id="editOrder"
+            class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Credential URL</label>
+        <input type="url" name="credential_url" id="editCredUrl"
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Badge Image URL</label>
+        <input type="url" name="badge_url" id="editBadgeUrl"
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="submit" class="flex-1 bg-blue-800 hover:bg-blue-900 text-white font-bold py-3 rounded-xl">Save Changes</button>
+        <button type="button" onclick="document.getElementById('editModal').classList.add('hidden')"
+          class="px-6 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 rounded-xl">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function openEdit(id, title, issuer, date, credUrl, badgeUrl, order) {
+  document.getElementById('editId').value = id;
+  document.getElementById('editTitle').value = title;
+  document.getElementById('editIssuer').value = issuer;
+  document.getElementById('editDate').value = date;
+  document.getElementById('editCredUrl').value = credUrl;
+  document.getElementById('editBadgeUrl').value = badgeUrl;
+  document.getElementById('editOrder').value = order;
+  document.getElementById('editModal').classList.remove('hidden');
+}
+</script>
+{% endblock %}

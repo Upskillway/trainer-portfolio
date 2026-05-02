@@ -1,0 +1,831 @@
+{% extends "base.html" %}
+{% block title %}Dinesh Chilka | Corporate & College Trainer{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════════════════════════════════════ HERO -->
+<section id="hero" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+  <!-- Background pattern -->
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-20 left-10 w-72 h-72 bg-orange-400 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-blue-400 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Text -->
+      <div data-aos="fade-right">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 text-white text-sm mb-6">
+          <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+          Available for Training Programs
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-3">
+          {% if about %}{{ about.name }}{% else %}Dinesh Chilka{% endif %}
+        </h1>
+
+        <!-- Typing animation -->
+        <div class="text-xl sm:text-2xl font-semibold text-orange-300 mb-4 h-8">
+          <span id="typingText"></span><span class="animate-pulse text-orange-400">|</span>
+        </div>
+
+        <p class="text-white/70 text-lg leading-relaxed mb-8 max-w-xl">
+          {% if about %}{{ about.tagline }}{% else %}Transforming careers through practical, industry-focused training{% endif %}
+        </p>
+
+        <!-- Animated Stats -->
+        <div class="grid grid-cols-3 gap-4 mb-10">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/10">
+            <div class="text-2xl mb-1">👨‍🎓</div>
+            <div class="text-2xl font-bold text-white counter" data-target="{{ about.students_trained if about else 500 }}">0+</div>
+            <div class="text-white/60 text-xs">Students Trained</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/10">
+            <div class="text-2xl mb-1">🏛️</div>
+            <div class="text-2xl font-bold text-white counter" data-target="{{ about.colleges_trained if about else 10 }}">0+</div>
+            <div class="text-white/60 text-xs">Colleges</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/10">
+            <div class="text-2xl mb-1">⭐</div>
+            <div class="text-2xl font-bold text-white counter" data-target="{{ about.years_experience if about else 5 }}">0+</div>
+            <div class="text-white/60 text-xs">Years Experience</div>
+          </div>
+        </div>
+
+        <!-- CTA buttons -->
+        <div class="flex flex-wrap gap-4">
+          <a href="/download-cv"
+             class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-4 rounded-2xl flex items-center gap-2 transition-all shadow-lg hover:shadow-orange-500/30 hover:-translate-y-0.5">
+            📄 Download CV
+          </a>
+          {% if about and about.phone %}
+          <a href="https://wa.me/{{ about.phone | replace('+','') | replace('-','') | replace(' ','') }}?text=Hi%20Dinesh%2C%20I%20am%20interested%20in%20your%20training%20programs%21"
+             target="_blank"
+             class="bg-green-500 hover:bg-green-600 text-white font-bold px-8 py-4 rounded-2xl flex items-center gap-2 transition-all shadow-lg hover:shadow-green-500/30 hover:-translate-y-0.5">
+            💬 WhatsApp Me
+          </a>
+          {% else %}
+          <a href="#contact"
+             class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-8 py-4 rounded-2xl flex items-center gap-2 transition-all backdrop-blur-sm">
+            ✉️ Contact Me
+          </a>
+          {% endif %}
+          {% if about and about.linkedin_url %}
+          <a href="{{ about.linkedin_url }}" target="_blank"
+             class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-4 rounded-2xl flex items-center gap-2 transition-all">
+            🔗 LinkedIn
+          </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Profile photo -->
+      <div class="flex justify-center lg:justify-end" data-aos="fade-left">
+        <div class="relative">
+          <div class="w-72 h-72 sm:w-80 sm:h-80 rounded-3xl overflow-hidden border-4 border-white/20 shadow-2xl">
+            {% if about and about.photo_url %}
+              <img src="{{ about.photo_url }}" alt="{{ about.name }}"
+                   class="w-full h-full object-cover">
+            {% else %}
+              <div class="w-full h-full bg-gradient-to-br from-blue-600 to-orange-500 flex items-center justify-center">
+                <span class="text-8xl">👨‍💼</span>
+              </div>
+            {% endif %}
+          </div>
+          <!-- Floating badge -->
+          <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl p-3 flex items-center gap-3">
+            <div class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center text-xl">⭐</div>
+            <div>
+              <div class="font-bold text-slate-800 text-sm">4.5 / 5</div>
+              <div class="text-slate-500 text-xs">Avg Feedback</div>
+            </div>
+          </div>
+          <div class="absolute -top-4 -right-4 bg-orange-500 text-white rounded-2xl shadow-xl p-3 text-center">
+            <div class="font-black text-lg leading-none">{{ about.corporates_trained if about else 5 }}+</div>
+            <div class="text-xs font-medium opacity-90">Corporates</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Wave bottom -->
+  <div class="absolute bottom-0 left-0 right-0">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#f8fafc"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════ TRUSTED BY -->
+{% if trusted %}
+<section class="py-10 bg-white border-y border-slate-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <p class="text-center text-slate-400 text-xs font-bold uppercase tracking-widest mb-8">Trusted by Leading Institutions</p>
+    <div class="flex flex-wrap justify-center items-center gap-4">
+      {% for inst in trusted %}
+      <div class="flex items-center gap-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-2xl px-5 py-3 transition-all card-hover">
+        {% if inst.logo_url %}
+          <img src="{{ inst.logo_url }}" alt="{{ inst.name }}" class="h-8 object-contain">
+        {% else %}
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-black text-white
+            {% if inst.type == 'corporate' %}bg-orange-500{% else %}bg-blue-800{% endif %}">
+            {{ inst.name[0] }}
+          </div>
+        {% endif %}
+        <span class="font-semibold text-slate-700 text-sm">{{ inst.name }}</span>
+        <span class="text-xs px-2 py-0.5 rounded-full font-medium
+          {% if inst.type == 'corporate' %}bg-orange-100 text-orange-600{% else %}bg-blue-100 text-blue-600{% endif %}">
+          {{ inst.type | capitalize }}
+        </span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+
+<!-- ═══════════════════════════════════════════════════════ ABOUT -->
+<section id="about" class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-orange-500 font-semibold text-sm uppercase tracking-widest">Who I Am</span>
+      <h2 class="text-4xl font-black text-slate-900 mt-2">About Me</h2>
+      <div class="w-16 h-1 bg-orange-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div data-aos="fade-right">
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
+          {% if about and about.bio %}
+            {% for para in about.bio.split('\n') %}
+              {% if para.strip() %}
+                <p class="text-slate-600 leading-relaxed mb-4 last:mb-0">{{ para.strip() }}</p>
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            <p class="text-slate-500">Bio coming soon...</p>
+          {% endif %}
+
+          <div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-2 gap-4 text-sm">
+            {% if about and about.location %}
+            <div class="flex items-center gap-2 text-slate-600">
+              <span>📍</span> {{ about.location }}
+            </div>
+            {% endif %}
+            {% if about and about.email %}
+            <div class="flex items-center gap-2 text-slate-600">
+              <span>📧</span> {{ about.email }}
+            </div>
+            {% endif %}
+            {% if about and about.phone %}
+            <div class="flex items-center gap-2 text-slate-600">
+              <span>📱</span> {{ about.phone }}
+            </div>
+            {% endif %}
+            {% if about and about.linkedin_url %}
+            <div class="flex items-center gap-2">
+              <span>🔗</span>
+              <a href="{{ about.linkedin_url }}" target="_blank" class="text-blue-600 hover:underline truncate">LinkedIn</a>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div data-aos="fade-left">
+        <!-- Stat cards -->
+        <div class="grid grid-cols-2 gap-4">
+          {% set stat_cards = [
+            ('🎓', about.students_trained if about else 500, 'Students Trained', '#f97316', '#fff7ed'),
+            ('🏛️', about.colleges_trained if about else 10, 'Colleges Trained', '#1e3a8a', '#eff6ff'),
+            ('🏢', about.corporates_trained if about else 5, 'Corporates Trained', '#7c3aed', '#f5f3ff'),
+            ('⭐', about.years_experience if about else 5, 'Years of Experience', '#059669', '#f0fdf4'),
+          ] %}
+          {% for icon, val, label, color, bg in stat_cards %}
+          <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-slate-100 text-center" data-aos="zoom-in">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3"
+                 style="background:{{ bg }}">{{ icon }}</div>
+            <div class="text-3xl font-black" style="color:{{ color }}">{{ val }}+</div>
+            <div class="text-slate-500 text-sm mt-1">{{ label }}</div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Languages -->
+        {% if langs %}
+        <div class="mt-6 bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+          <h3 class="font-bold text-slate-800 mb-4">🌍 Languages</h3>
+          <div class="flex flex-wrap gap-3">
+            {% for lang in langs %}
+            <div class="flex items-center gap-2 bg-slate-50 rounded-xl px-4 py-2">
+              <span class="text-xl">{{ lang.flag_emoji }}</span>
+              <div>
+                <div class="font-semibold text-slate-800 text-sm">{{ lang.name }}</div>
+                <div class="text-xs text-slate-500">{{ lang.proficiency }}</div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════ WHY CHOOSE ME -->
+<section id="why-me" class="py-24 bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-orange-400 font-semibold text-sm uppercase tracking-widest">Why Work With Me</span>
+      <h2 class="text-4xl font-black text-white mt-2">Why Choose Me?</h2>
+      <div class="w-16 h-1 bg-orange-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% set reasons = [
+        ('🎯', 'Industry-Relevant Curriculum', 'Training programs designed around real-world tools, live datasets, and job-ready skills — not theory-heavy textbooks.'),
+        ('🏆', 'Proven Track Record', 'Successfully delivered 500+ training sessions across leading MNCs, startups, and top engineering colleges.'),
+        ('💡', 'Practical, Hands-On Approach', 'Every session includes live demos, case studies, and project work so learners can apply skills from day one.'),
+        ('🎓', 'Expert in Multiple Domains', 'Data Analytics, Business Intelligence, AI & ML, Python, SQL — bridging technical depth with business understanding.'),
+        ('📊', 'Customised Training Plans', 'Each engagement is tailored to your team or batch — from beginner to advanced, based on actual skill gaps.'),
+        ('⭐', 'Excellent Learner Feedback', 'Consistently rated 4.8/5 by corporate batches and college students for clarity, engagement, and practical value.'),
+      ] %}
+      {% for icon, title, desc in reasons %}
+      <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-7 card-hover" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}">
+        <div class="w-14 h-14 bg-orange-500/20 border border-orange-500/30 rounded-2xl flex items-center justify-center text-2xl mb-5">{{ icon }}</div>
+        <h3 class="font-bold text-white text-lg mb-2">{{ title }}</h3>
+        <p class="text-white/60 text-sm leading-relaxed">{{ desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════ TRAININGS -->
+<section id="trainings" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <span class="text-orange-500 font-semibold text-sm uppercase tracking-widest">What I Deliver</span>
+      <h2 class="text-4xl font-black text-slate-900 mt-2">Training Programs</h2>
+      <div class="w-16 h-1 bg-orange-500 mx-auto mt-4 rounded-full"></div>
+      <p class="text-slate-500 mt-4 max-w-xl mx-auto">
+        Successfully completed training programs across leading corporations and top engineering colleges
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex justify-center mb-10" data-aos="fade-up">
+      <div class="bg-slate-100 p-1.5 rounded-2xl flex gap-2">
+        <button id="tab-corporate" onclick="switchTab('corporate')"
+          class="px-6 py-3 rounded-xl font-semibold text-sm transition-all text-slate-600 bg-white">
+          🏢 Corporate Training
+          {% if corp_trainings %}
+          <span class="ml-2 bg-orange-100 text-orange-600 rounded-full px-2 py-0.5 text-xs">{{ corp_trainings|length }}</span>
+          {% endif %}
+        </button>
+        <button id="tab-college" onclick="switchTab('college')"
+          class="px-6 py-3 rounded-xl font-semibold text-sm transition-all text-slate-600 bg-white">
+          🏛️ College / Institute Training
+          {% if college_trainings %}
+          <span class="ml-2 bg-blue-100 text-blue-600 rounded-full px-2 py-0.5 text-xs">{{ college_trainings|length }}</span>
+          {% endif %}
+        </button>
+      </div>
+    </div>
+
+    <!-- Corporate trainings -->
+    <div id="pane-corporate" class="training-pane">
+      {% if corp_trainings %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {% for item in corp_trainings %}
+          {% set t = item.t %}
+          <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100" data-aos="fade-up">
+            <!-- Thumbnail -->
+            <div class="h-44 bg-gradient-to-br from-orange-500 to-red-500 relative overflow-hidden">
+              {% if t.thumbnail_url %}
+                <img src="{{ t.thumbnail_url }}" class="w-full h-full object-cover">
+              {% else %}
+                <div class="w-full h-full flex items-center justify-center text-6xl opacity-30">🏢</div>
+              {% endif %}
+              {% if t.feedback_rating %}
+              <div class="absolute top-3 right-3 rating-badge text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                ⭐ {{ "%.1f"|format(t.feedback_rating) }}/5
+              </div>
+              {% endif %}
+              {% if t.is_featured %}
+              <div class="absolute top-3 left-3 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full shadow">
+                ✨ Featured
+              </div>
+              {% endif %}
+            </div>
+            <div class="p-5">
+              {% if t.logo_url %}
+              <img src="{{ t.logo_url }}" alt="" class="h-8 mb-3 object-contain">
+              {% endif %}
+              <h3 class="font-bold text-slate-900 text-lg leading-snug mb-1">{{ t.program_name }}</h3>
+              <p class="text-blue-700 font-medium text-sm mb-3">🏢 {{ t.institution_name }}</p>
+              {% if t.description %}
+              <p class="text-slate-500 text-sm leading-relaxed mb-4 line-clamp-3">{{ t.description }}</p>
+              {% endif %}
+              <div class="flex flex-wrap gap-2 text-xs text-slate-500 mb-4">
+                {% if t.duration %}<span class="bg-slate-100 px-2 py-1 rounded-lg">⏱ {{ t.duration }}</span>{% endif %}
+                {% if t.location %}<span class="bg-slate-100 px-2 py-1 rounded-lg">📍 {{ t.location }}</span>{% endif %}
+                {% if t.participants_count %}<span class="bg-orange-50 text-orange-600 px-2 py-1 rounded-lg">👥 {{ t.participants_count }} participants</span>{% endif %}
+              </div>
+              <!-- Media gallery -->
+              {% if item.photos %}
+              <div class="grid grid-cols-3 gap-1 mb-3 rounded-xl overflow-hidden">
+                {% for photo in item.photos[:3] %}
+                <img src="{{ photo.url }}" class="gallery-img w-full rounded" alt="{{ photo.caption }}">
+                {% endfor %}
+              </div>
+              {% endif %}
+              {% if item.feedback %}
+              <div class="mt-3 pt-3 border-t border-slate-100">
+                {% set fb = item.feedback[0] %}
+                <p class="text-slate-500 text-xs italic">"{{ fb.feedback_text }}"</p>
+                <p class="text-slate-400 text-xs mt-1">— {{ fb.participant_name }}</p>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-center py-20 text-slate-400">
+          <div class="text-6xl mb-4">🏢</div>
+          <p class="font-medium">Corporate training programs coming soon</p>
+          <p class="text-sm mt-2">Check back for updates</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- College trainings -->
+    <div id="pane-college" class="training-pane hidden">
+      {% if college_trainings %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {% for item in college_trainings %}
+          {% set t = item.t %}
+          <div class="card-hover bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100" data-aos="fade-up">
+            <div class="h-44 bg-gradient-to-br from-blue-600 to-indigo-700 relative overflow-hidden">
+              {% if t.thumbnail_url %}
+                <img src="{{ t.thumbnail_url }}" class="w-full h-full object-cover">
+              {% else %}
+                <div class="w-full h-full flex items-center justify-center text-6xl opacity-30">🏛️</div>
+              {% endif %}
+              {% if t.feedback_rating %}
+              <div class="absolute top-3 right-3 rating-badge text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                ⭐ {{ "%.1f"|format(t.feedback_rating) }}/5
+              </div>
+              {% endif %}
+              {% if t.is_featured %}
+              <div class="absolute top-3 left-3 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">
+                ✨ Featured
+              </div>
+              {% endif %}
+            </div>
+            <div class="p-5">
+              {% if t.logo_url %}
+              <img src="{{ t.logo_url }}" alt="" class="h-8 mb-3 object-contain">
+              {% endif %}
+              <h3 class="font-bold text-slate-900 text-lg leading-snug mb-1">{{ t.program_name }}</h3>
+              <p class="text-blue-700 font-medium text-sm mb-3">🏛️ {{ t.institution_name }}</p>
+              {% if t.description %}
+              <p class="text-slate-500 text-sm leading-relaxed mb-4 line-clamp-3">{{ t.description }}</p>
+              {% endif %}
+              <div class="flex flex-wrap gap-2 text-xs text-slate-500 mb-4">
+                {% if t.duration %}<span class="bg-slate-100 px-2 py-1 rounded-lg">⏱ {{ t.duration }}</span>{% endif %}
+                {% if t.date_from %}<span class="bg-slate-100 px-2 py-1 rounded-lg">📅 {{ t.date_from }}{% if t.date_to %} – {{ t.date_to }}{% endif %}</span>{% endif %}
+                {% if t.location %}<span class="bg-slate-100 px-2 py-1 rounded-lg">📍 {{ t.location }}</span>{% endif %}
+                {% if t.participants_count %}<span class="bg-blue-50 text-blue-600 px-2 py-1 rounded-lg">👥 {{ t.participants_count }} students</span>{% endif %}
+              </div>
+              <!-- Media gallery -->
+              {% if item.photos %}
+              <div class="grid grid-cols-3 gap-1 mb-3 rounded-xl overflow-hidden">
+                {% for photo in item.photos[:3] %}
+                <img src="{{ photo.url }}" class="gallery-img w-full rounded" alt="{{ photo.caption }}">
+                {% endfor %}
+              </div>
+              {% endif %}
+              {% if item.videos %}
+              <div class="mt-2 mb-3">
+                {% for vid in item.videos[:1] %}
+                <video controls class="w-full rounded-xl" preload="metadata">
+                  <source src="{{ vid.url }}">
+                </video>
+                {% endfor %}
+              </div>
+              {% endif %}
+              {% if item.feedback %}
+              <div class="mt-3 pt-3 border-t border-slate-100">
+                {% set fb = item.feedback[0] %}
+                <p class="text-slate-500 text-xs italic">"{{ fb.feedback_text }}"</p>
+                <p class="text-slate-400 text-xs mt-1">— {{ fb.participant_name }}</p>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-center py-20 text-slate-400">
+          <div class="text-6xl mb-4">🏛️</div>
+          <p class="font-medium">College training programs will appear here</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════ TECHNOLOGIES -->
+<section id="technologies" class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-orange-500 font-semibold text-sm uppercase tracking-widest">My Toolkit</span>
+      <h2 class="text-4xl font-black text-slate-900 mt-2">Technologies I Teach</h2>
+      <div class="w-16 h-1 bg-orange-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    {% if techs %}
+    <!-- Group by category -->
+    {% set categories = [] %}
+    {% for t in techs %}
+      {% if t.category not in categories %}{% set _ = categories.append(t.category) %}{% endif %}
+    {% endfor %}
+
+    {% for cat in categories %}
+    <div class="mb-10" data-aos="fade-up">
+      <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-5">{{ cat }}</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        {% for tech in techs if tech.category == cat %}
+        <div class="card-hover bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col items-center text-center gap-3">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-sm"
+               style="background: {{ tech.color }}22; border: 2px solid {{ tech.color }}44">
+            {{ tech.icon }}
+          </div>
+          <span class="font-semibold text-slate-800 text-sm leading-snug">{{ tech.name }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════ SKILLS -->
+<section id="skills" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-orange-500 font-semibold text-sm uppercase tracking-widest">Expertise</span>
+      <h2 class="text-4xl font-black text-slate-900 mt-2">My Skills</h2>
+      <div class="w-16 h-1 bg-orange-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    {# Auto-map skill names to Simple Icons logos + background colors #}
+    {% set skill_icons = {
+      'tableau':               ('https://cdn.simpleicons.org/tableau/E97627',      '#fff3e8'),
+      'power bi':              ('https://cdn.simpleicons.org/powerbi/F2C811',       '#fffbea'),
+      'python':                ('https://cdn.simpleicons.org/python/3776AB',        '#eef4ff'),
+      'sql':                   ('https://cdn.simpleicons.org/mysql/4479A1',         '#eff6ff'),
+      'mysql':                 ('https://cdn.simpleicons.org/mysql/4479A1',         '#eff6ff'),
+      'postgresql':            ('https://cdn.simpleicons.org/postgresql/4169E1',    '#eff6ff'),
+      'excel':                 ('https://cdn.simpleicons.org/microsoftexcel/217346','#f0fdf4'),
+      'excel & advance excel': ('https://cdn.simpleicons.org/microsoftexcel/217346','#f0fdf4'),
+      'microsoft excel':       ('https://cdn.simpleicons.org/microsoftexcel/217346','#f0fdf4'),
+      'data analyst':          ('https://cdn.simpleicons.org/databricks/FF3621',    '#fff0f0'),
+      'machine learning':      ('https://cdn.simpleicons.org/scikitlearn/F7931E',   '#fff8ee'),
+      'generative ai':         ('https://cdn.simpleicons.org/openai/412991',        '#f5f3ff'),
+      'gen ai':                ('https://cdn.simpleicons.org/openai/412991',        '#f5f3ff'),
+      'ai & machine learning': ('https://cdn.simpleicons.org/tensorflow/FF6F00',    '#fff8ee'),
+      'tensorflow':            ('https://cdn.simpleicons.org/tensorflow/FF6F00',    '#fff8ee'),
+      'javascript':            ('https://cdn.simpleicons.org/javascript/F7DF1E',    '#fefce8'),
+      'react':                 ('https://cdn.simpleicons.org/react/61DAFB',         '#ecfeff'),
+      'html':                  ('https://cdn.simpleicons.org/html5/E34F26',         '#fff4f0'),
+      'css':                   ('https://cdn.simpleicons.org/css3/1572B6',          '#eff6ff'),
+      'git':                   ('https://cdn.simpleicons.org/git/F05032',           '#fff4f0'),
+      'docker':                ('https://cdn.simpleicons.org/docker/2496ED',        '#eff6ff'),
+      'aws':                   ('https://cdn.simpleicons.org/amazonaws/FF9900',     '#fff8ee'),
+      'azure':                 ('https://cdn.simpleicons.org/microsoftazure/0078D4','#eff6ff'),
+    } %}
+
+    {% if skills %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+      {% for skill in skills %}
+
+      {# Look up icon by lowercased skill name #}
+      {% set lookup = skill.name.lower() %}
+      {% set icon_data = skill_icons.get(lookup, None) %}
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 card-hover" data-aos="fade-up">
+        <div class="flex items-center gap-4 mb-4">
+
+          {# Icon box #}
+          {% if icon_data %}
+            {# Known technology — show real logo #}
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm"
+                 style="background: {{ icon_data[1] }}; border: 1.5px solid {{ icon_data[1] }}">
+              <img src="{{ icon_data[0] }}" alt="{{ skill.name }}"
+                   class="w-8 h-8 object-contain"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <span class="hidden text-2xl items-center justify-center">{{ skill.icon if skill.icon else skill.name[0] }}</span>
+            </div>
+          {% elif skill.icon and skill.icon|length <= 4 %}
+            {# User added an emoji icon #}
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm bg-blue-50"
+                 style="font-size: 1.75rem;">
+              {{ skill.icon }}
+            </div>
+          {% else %}
+            {# Fallback — first letter with gradient #}
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-sm"
+                 style="background: linear-gradient(135deg, #1e3a8a, #f97316);">
+              <span class="text-white font-black text-xl">{{ skill.name[0].upper() }}</span>
+            </div>
+          {% endif %}
+
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-center mb-1">
+              <h3 class="font-bold text-slate-800">{{ skill.name }}</h3>
+              <span class="text-sm font-bold text-blue-700">{{ skill.proficiency }}%</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-500">
+              <span class="bg-slate-100 px-2 py-0.5 rounded-full">{{ skill.category }}</span>
+              {% if skill.experience_years %}
+              <span>{{ skill.experience_years }} yrs exp</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        <!-- Progress bar -->
+        <div class="w-full bg-slate-100 rounded-full h-2.5">
+          <div class="skill-bar-fill h-2.5 rounded-full bg-gradient-to-r from-blue-600 to-orange-400"
+               data-width="{{ skill.proficiency }}"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════ EXPERIENCE -->
+{% if experience %}
+<section id="experience" class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-orange-500 font-semibold text-sm uppercase tracking-widest">My Journey</span>
+      <h2 class="text-4xl font-black text-slate-900 mt-2">Experience</h2>
+      <div class="w-16 h-1 bg-orange-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+    <div class="max-w-4xl mx-auto">
+      <div class="relative pl-8 border-l-2 border-blue-100">
+        {% for exp in experience %}
+        <div class="relative mb-10 last:mb-0" data-aos="fade-up">
+          <!-- Timeline dot -->
+          <div class="absolute -left-10 w-5 h-5 rounded-full bg-blue-800 border-4 border-white shadow-md
+               {% if exp.is_current %}ring-2 ring-orange-400 ring-offset-2{% endif %}">
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 ml-4">
+            <div class="flex items-start gap-4">
+              {% if exp.logo_url %}
+              <img src="{{ exp.logo_url }}" alt="{{ exp.company }}" class="w-12 h-12 object-contain rounded-xl border border-slate-100 flex-shrink-0">
+              {% else %}
+              <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-xl flex-shrink-0">🏢</div>
+              {% endif %}
+              <div class="flex-1">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-bold text-slate-900 text-lg">{{ exp.role }}</h3>
+                    <p class="text-blue-700 font-medium">{{ exp.company }}</p>
+                  </div>
+                  {% if exp.is_current %}
+                  <span class="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">Current</span>
+                  {% endif %}
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs text-slate-500 mt-2">
+                  {% if exp.start_date %}
+                  <span class="bg-slate-100 px-2 py-1 rounded-lg">📅 {{ exp.start_date }}{% if exp.end_date and not exp.is_current %} – {{ exp.end_date }}{% elif exp.is_current %} – Present{% endif %}</span>
+                  {% endif %}
+                  {% if exp.location %}
+                  <span class="bg-slate-100 px-2 py-1 rounded-lg">📍 {{ exp.location }}</span>
+                  {% endif %}
+                </div>
+                {% if exp.description %}
+                <p class="text-slate-600 text-sm leading-relaxed mt-3">{{ exp.description }}</p>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+
+<!-- ═══════════════════════════════════════════════════════ CERTIFICATIONS -->
+{% if certs %}
+<section id="certifications" class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="text-orange-500 font-semibold text-sm uppercase tracking-widest">Credentials</span>
+      <h2 class="text-4xl font-black text-slate-900 mt-2">Certifications & Achievements</h2>
+      <div class="w-16 h-1 bg-orange-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for cert in certs %}
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 card-hover flex flex-col" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}">
+        <div class="flex items-start gap-4 flex-1">
+          {% if cert.badge_url %}
+          <img src="{{ cert.badge_url }}" alt="{{ cert.title }}" class="w-16 h-16 object-contain rounded-xl flex-shrink-0">
+          {% else %}
+          <div class="w-16 h-16 bg-gradient-to-br from-blue-800 to-orange-500 rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🏅</div>
+          {% endif %}
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-slate-900 text-sm leading-snug mb-1">{{ cert.title }}</h3>
+            <p class="text-blue-700 font-semibold text-xs">{{ cert.issuer }}</p>
+            {% if cert.issue_date %}
+            <p class="text-slate-400 text-xs mt-1">{{ cert.issue_date }}</p>
+            {% endif %}
+          </div>
+        </div>
+        {% if cert.credential_url %}
+        <a href="{{ cert.credential_url }}" target="_blank"
+           class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900 transition-colors">
+          🔗 View Credential
+        </a>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+
+<!-- ═══════════════════════════════════════════════════════ CONTACT -->
+<section id="contact" class="py-24 hero-bg relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-10 left-20 w-64 h-64 bg-orange-400 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 right-20 w-80 h-80 bg-blue-400 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+    <div data-aos="fade-up">
+      <span class="text-orange-300 font-semibold text-sm uppercase tracking-widest">Get In Touch</span>
+      <h2 class="text-4xl font-black text-white mt-2 mb-4">Ready to Upskill Your Team?</h2>
+      <p class="text-white/70 text-lg mb-12 max-w-2xl mx-auto">
+        Looking for a corporate or college training program? I deliver practical, engaging, and career-focused workshops tailored to your needs.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+      {% if about and about.email %}
+      <a href="mailto:{{ about.email }}" class="card-hover bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 flex flex-col items-center gap-3 text-white hover:bg-white/20 transition-all" data-aos="fade-up">
+        <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-3xl">📧</div>
+        <div>
+          <div class="font-bold text-sm">Email</div>
+          <div class="text-white/70 text-xs mt-1">{{ about.email }}</div>
+        </div>
+      </a>
+      {% endif %}
+      {% if about and about.phone %}
+      <a href="tel:{{ about.phone }}" class="card-hover bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 flex flex-col items-center gap-3 text-white hover:bg-white/20 transition-all" data-aos="fade-up" data-aos-delay="100">
+        <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-3xl">📱</div>
+        <div>
+          <div class="font-bold text-sm">Phone</div>
+          <div class="text-white/70 text-xs mt-1">{{ about.phone }}</div>
+        </div>
+      </a>
+      {% endif %}
+      {% if about and about.linkedin_url %}
+      <a href="{{ about.linkedin_url }}" target="_blank" class="card-hover bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 flex flex-col items-center gap-3 text-white hover:bg-white/20 transition-all" data-aos="fade-up" data-aos-delay="200">
+        <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-3xl">🔗</div>
+        <div>
+          <div class="font-bold text-sm">LinkedIn</div>
+          <div class="text-white/70 text-xs mt-1">Connect with me</div>
+        </div>
+      </a>
+      {% endif %}
+    </div>
+
+    <div data-aos="fade-up">
+      <a href="/download-cv"
+         class="inline-flex items-center gap-3 bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-10 py-5 rounded-2xl shadow-xl hover:shadow-orange-500/30 transition-all hover:-translate-y-1">
+        📄 Download My CV
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+// Training tabs
+function switchTab(type) {
+  // Hide all panes
+  document.querySelectorAll('.training-pane').forEach(p => p.classList.add('hidden'));
+
+  // Reset all tab buttons to inactive style
+  ['corporate', 'college'].forEach(function(t) {
+    var btn = document.getElementById('tab-' + t);
+    if (btn) {
+      btn.style.background = '';
+      btn.style.color = '#475569';
+      btn.style.boxShadow = '';
+    }
+  });
+
+  // Show selected pane
+  document.getElementById('pane-' + type).classList.remove('hidden');
+
+  // Highlight active tab
+  var activeBtn = document.getElementById('tab-' + type);
+  if (activeBtn) {
+    activeBtn.style.background = '#1e3a8a';
+    activeBtn.style.color = 'white';
+    activeBtn.style.boxShadow = '0 4px 12px rgba(30,58,138,0.3)';
+  }
+}
+
+// Default: show college tab if college trainings exist, else corporate
+{% if college_trainings %}
+switchTab('college');
+{% else %}
+switchTab('corporate');
+{% endif %}
+
+// Typing animation
+(function() {
+  var phrases = ['Corporate Trainer', 'Data Analytics Trainer', 'AI & ML Trainer', 'College Faculty Trainer', 'Python & SQL Trainer'];
+  var el = document.getElementById('typingText');
+  if (!el) return;
+  var pi = 0, ci = 0, deleting = false;
+  function tick() {
+    var phrase = phrases[pi];
+    el.textContent = deleting ? phrase.substring(0, ci--) : phrase.substring(0, ci++);
+    var delay = deleting ? 50 : 90;
+    if (!deleting && ci > phrase.length) { delay = 1800; deleting = true; }
+    else if (deleting && ci < 0) { deleting = false; pi = (pi + 1) % phrases.length; ci = 0; delay = 400; }
+    setTimeout(tick, delay);
+  }
+  tick();
+})();
+
+// Animated counters
+(function() {
+  var counters = document.querySelectorAll('.counter');
+  if (!counters.length) return;
+  var done = false;
+  var counterObs = new IntersectionObserver(function(entries) {
+    if (done) return;
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        done = true;
+        counters.forEach(function(el) {
+          var target = parseInt(el.dataset.target) || 0;
+          var start = 0, duration = 1800;
+          var step = target / (duration / 16);
+          var timer = setInterval(function() {
+            start += step;
+            if (start >= target) { el.textContent = target + '+'; clearInterval(timer); }
+            else { el.textContent = Math.floor(start) + '+'; }
+          }, 16);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  counterObs.observe(counters[0]);
+})();
+
+// Animate skill bars when visible
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('#skills').forEach(sec => observer.observe(sec));
+</script>
+{% endblock %}

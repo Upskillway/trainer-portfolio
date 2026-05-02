@@ -1,0 +1,170 @@
+{% extends "admin/base.html" %}
+{% block title %}Trusted By{% endblock %}
+{% block page_title %}Trusted By{% endblock %}
+{% block page_subtitle %}Manage institutions and companies that trust your training{% endblock %}
+
+{% block topbar_actions %}
+<button onclick="document.getElementById('addModal').classList.remove('hidden')"
+  class="bg-blue-800 hover:bg-blue-900 text-white font-semibold px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+  + Add Institution
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="mb-4 bg-blue-50 border border-blue-100 rounded-xl p-4 text-sm text-blue-700">
+  ℹ️ These logos appear in the <strong>Trusted By</strong> strip on your public portfolio, just below the hero section.
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+  {% if trusted %}
+    {% for inst in trusted %}
+    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col gap-3">
+      <div class="flex items-center gap-4">
+        {% if inst.logo_url %}
+        <img src="{{ inst.logo_url }}" alt="{{ inst.name }}" class="w-14 h-14 object-contain rounded-xl border border-slate-100 flex-shrink-0">
+        {% else %}
+        <div class="w-14 h-14 bg-gradient-to-br from-blue-800 to-orange-500 rounded-xl flex items-center justify-center text-white font-black text-xl flex-shrink-0">
+          {{ inst.name[0].upper() }}
+        </div>
+        {% endif %}
+        <div class="flex-1 min-w-0">
+          <h3 class="font-bold text-slate-900 truncate">{{ inst.name }}</h3>
+          {% if inst.website_url %}
+          <a href="{{ inst.website_url }}" target="_blank" class="text-xs text-blue-500 hover:underline truncate block">{{ inst.website_url[:35] }}...</a>
+          {% endif %}
+          <span class="inline-block mt-1 text-xs px-2 py-0.5 rounded-full font-medium
+            {% if inst.is_active %}bg-green-100 text-green-700{% else %}bg-slate-100 text-slate-500{% endif %}">
+            {{ 'Active' if inst.is_active else 'Hidden' }}
+          </span>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="openEdit({{ inst.id }}, {{ inst.name|tojson }}, {{ (inst.logo_url or '')|tojson }}, {{ (inst.website_url or '')|tojson }}, {{ inst.sort_order }}, {{ inst.is_active }})"
+          class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-medium">Edit</button>
+        <form method="POST" onsubmit="return confirm('Delete this institution?')">
+          <input type="hidden" name="action" value="delete">
+          <input type="hidden" name="id" value="{{ inst.id }}">
+          <button type="submit" class="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-lg text-sm font-medium">Delete</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+  <div class="col-span-3 bg-white rounded-2xl p-12 text-center border border-slate-100">
+    <div class="text-5xl mb-4">🏛️</div>
+    <h3 class="font-bold text-slate-700 mb-2">No Institutions Added Yet</h3>
+    <p class="text-slate-400 text-sm mb-6">Add the colleges and companies you've trained to build trust with visitors.</p>
+    <button onclick="document.getElementById('addModal').classList.remove('hidden')"
+      class="bg-blue-800 text-white font-semibold px-6 py-3 rounded-xl text-sm">+ Add First Institution</button>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Add Modal -->
+<div id="addModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl">
+    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+      <h2 class="font-bold text-slate-900">Add Institution</h2>
+      <button onclick="document.getElementById('addModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+    </div>
+    <form method="POST" class="p-6 space-y-4">
+      <input type="hidden" name="action" value="add">
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Institution / Company Name *</label>
+        <input type="text" name="name" required placeholder="e.g. Infosys, VIT University"
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Logo Image URL</label>
+        <input type="url" name="logo_url" placeholder="https://... (optional — first letter shown if blank)"
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <p class="text-xs text-slate-400 mt-1">Tip: upload the logo via About Me &gt; Photos, copy the URL, paste here.</p>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Website URL</label>
+        <input type="url" name="website_url" placeholder="https://..."
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Sort Order</label>
+          <input type="number" name="sort_order" value="0"
+            class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div class="flex items-end pb-1">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" name="is_active" value="1" checked class="w-4 h-4 accent-blue-700">
+            <span class="text-sm font-semibold text-slate-700">Show on portfolio</span>
+          </label>
+        </div>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="submit" class="flex-1 bg-blue-800 hover:bg-blue-900 text-white font-bold py-3 rounded-xl">Add Institution</button>
+        <button type="button" onclick="document.getElementById('addModal').classList.add('hidden')"
+          class="px-6 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 rounded-xl">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div id="editModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl">
+    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+      <h2 class="font-bold text-slate-900">Edit Institution</h2>
+      <button onclick="document.getElementById('editModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+    </div>
+    <form method="POST" class="p-6 space-y-4">
+      <input type="hidden" name="action" value="edit">
+      <input type="hidden" name="id" id="editId">
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Institution / Company Name *</label>
+        <input type="text" name="name" id="editName" required
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Logo Image URL</label>
+        <input type="url" name="logo_url" id="editLogo"
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Website URL</label>
+        <input type="url" name="website_url" id="editWebsite"
+          class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Sort Order</label>
+          <input type="number" name="sort_order" id="editOrder"
+            class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div class="flex items-end pb-1">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" name="is_active" id="editActive" value="1" class="w-4 h-4 accent-blue-700">
+            <span class="text-sm font-semibold text-slate-700">Show on portfolio</span>
+          </label>
+        </div>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="submit" class="flex-1 bg-blue-800 hover:bg-blue-900 text-white font-bold py-3 rounded-xl">Save Changes</button>
+        <button type="button" onclick="document.getElementById('editModal').classList.add('hidden')"
+          class="px-6 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 rounded-xl">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function openEdit(id, name, logo, website, order, isActive) {
+  document.getElementById('editId').value = id;
+  document.getElementById('editName').value = name;
+  document.getElementById('editLogo').value = logo;
+  document.getElementById('editWebsite').value = website;
+  document.getElementById('editOrder').value = order;
+  document.getElementById('editActive').checked = !!isActive;
+  document.getElementById('editModal').classList.remove('hidden');
+}
+</script>
+{% endblock %}
